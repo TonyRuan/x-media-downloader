@@ -24,7 +24,7 @@
 - 新增“background falls back to MP4 when GIF conversion fails”测试
 - 补充设置项 `gifAsGif` 的归一化测试
 
-## [1.1.0] - 2026-12-03
+## 1.1.0 - 2026-12-03
 
 ### 新增
 
@@ -37,7 +37,7 @@
 - 移除 `activeTab` 权限以降低审核风险
 - 完善 README 与权限说明
 
-## [1.0.0] - 2026-12-03
+## 1.0.0 - 2026-12-03
 
 ### 新增
 
@@ -54,5 +54,3 @@
 - MIT 许可证与隐私说明
 
 [1.2.0]: https://github.com/TonyRuan/x-media-downloader/releases/tag/v1.2.0
-[1.1.0]: https://github.com/TonyRuan/x-media-downloader/releases/tag/v1.1.0
-[1.0.0]: https://github.com/TonyRuan/x-media-downloader/releases/tag/v1.0.0
