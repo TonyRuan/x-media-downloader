@@ -272,6 +272,59 @@ test("background caches tweets and downloads selected media with settings", asyn
   assert.match(harness.downloads[2].filename, /480p\.mp4$/);
 });
 
+test("background merges the same media cached under a different key shape", async () => {
+  const harness = createBackgroundHarness();
+  await harness.context.ready;
+
+  await harness.context.handleMessage({
+    type: "CACHE_TWEETS",
+    tweets: [{
+      id: "2130037478379663637",
+      author: { name: "NASA", screenName: "NASA" },
+      media: [{
+        id: "2130035762536050688",
+        kind: "photo",
+        url: "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg?format=jpg&name=large"
+      }, {
+        id: "2130034353698713600",
+        kind: "photo",
+        url: "https://pbs.twimg.com/media/HY9m9ZOXMAAfqak.jpg?format=jpg&name=large"
+      }]
+    }]
+  }, {});
+
+  // Second response has no media id, so the fallback key is the URL. It must
+  // still merge with the entry cached under the id-based key.
+  await harness.context.handleMessage({
+    type: "CACHE_TWEETS",
+    tweets: [{
+      id: "2130037478379663637",
+      author: { name: "NASA", screenName: "NASA" },
+      media: [{
+        kind: "photo",
+        url: "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg?format=jpg&name=small",
+        width: 2000,
+        height: 1500,
+        altText: "A Roman image of the Carina Nebula Complex"
+      }]
+    }]
+  }, {});
+
+  const lookup = await harness.context.handleMessage({
+    type: "GET_TWEET",
+    id: "2130037478379663637"
+  }, {});
+  assert.equal(lookup.ok, true);
+  assert.equal(lookup.tweet.media.length, 2);
+  assert.equal(lookup.tweet.media[0].id, "2130035762536050688");
+  assert.equal(lookup.tweet.media[0].width, 2000);
+  assert.equal(lookup.tweet.media[0].altText, "A Roman image of the Carina Nebula Complex");
+  assert.equal(
+    lookup.tweet.media[1].url,
+    "https://pbs.twimg.com/media/HY9m9ZOXMAAfqak.jpg?format=jpg&name=large"
+  );
+});
+
 const sampleGifTweet = {
   id: "555000111",
   author: { name: "NASA", screenName: "NASA" },

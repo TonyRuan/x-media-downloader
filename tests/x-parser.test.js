@@ -209,6 +209,45 @@ test("deduplicates the same media from entities and extended_entities", () => {
   assert.equal(tweets[0].media.length, 1);
 });
 
+test("merges the same photo when one shape provides an id and the other relies on its URL", () => {
+  const root = {
+    data: {
+      tweet_result_by_rest_id: {
+        result: {
+          __typename: "Tweet",
+          rest_id: "401",
+          core: { user_results: { result: user("NASA", "NASA") } },
+          details: { full_text: "Same photo, two shapes" },
+          media_entities2: [{
+            id_str: "2130035762536050688",
+            type: "photo",
+            media_url_https: "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg",
+            original_info: { width: 1200, height: 800 }
+          }],
+          legacy: {
+            full_text: "Same photo, two shapes",
+            extended_entities: {
+              media: [{
+                type: "photo",
+                media_url_https: "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg?name=large",
+                original_info: { width: 1200, height: 800 }
+              }]
+            }
+          }
+        }
+      }
+    }
+  };
+  const tweets = parser.harvest(root);
+  assert.equal(tweets.length, 1);
+  assert.equal(tweets[0].media.length, 1);
+  assert.equal(tweets[0].media[0].id, "2130035762536050688");
+  assert.equal(
+    tweets[0].media[0].url.split("?")[0],
+    "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg"
+  );
+});
+
 test("ignores videos without an MP4 rendition", () => {
   const root = {
     rest_id: "500",

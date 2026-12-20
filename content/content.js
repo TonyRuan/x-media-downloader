@@ -87,7 +87,7 @@
   }
 
   function sameArticle(element, article) {
-    return element && element.closest('article[data-testid="tweet"]') === article;
+    return element && element.closest('article[data-testid="tweet"], article') === article;
   }
 
   function tweetFromArticle(article) {
@@ -139,7 +139,11 @@
       var group = groups[index];
       if (group.querySelector(
         '[data-testid="reply"], [data-testid="retweet"], ' +
-        '[data-testid="like"], [data-testid="bookmark"]'
+        '[data-testid="like"], [data-testid="bookmark"], ' +
+        '[data-engagement-action="reply"], [data-engagement-action="retweet"], ' +
+        '[data-engagement-action="like"], [data-engagement-action="bookmark"], ' +
+        'button[aria-label*="Reply" i], button[aria-label*="Like" i], ' +
+        'button[aria-label*="Repost" i], button[aria-label*="Bookmark" i]'
       )) {
         return group;
       }
@@ -353,6 +357,24 @@
       '[data-testid="videoContainer"]'
     );
     var video = target.closest("video");
+    if (!videoBox && !video) {
+      // Current X covers the player with a transparent Play/Pause button, so
+      // the hover target is an overlay inside the player rather than <video>.
+      var overlay = target.closest(
+        'button[aria-label*="Pause" i], button[aria-label*="Play" i], ' +
+        'button[aria-label*="Mute" i], a[href*="/video/"]'
+      );
+      var scope = overlay && overlay.parentElement;
+      for (var depth = 0; depth < 5 && scope; depth += 1, scope = scope.parentElement) {
+        video = scope.querySelector("video");
+        if (video) break;
+        videoBox = scope.querySelector(
+          '[data-testid="videoPlayer"], [data-testid="videoComponent"], ' +
+          '[data-testid="videoContainer"]'
+        );
+        if (videoBox) break;
+      }
+    }
     if (!videoBox && !video) return null;
 
     var host = videoBox || (video && video.parentElement) || video;
@@ -381,13 +403,26 @@
   function photoFloatTarget(target, article) {
     var photoHost = target.closest('[data-testid="tweetPhoto"]');
     var image = target.closest("img");
+    var linkedPhoto = target.closest('a[href*="/photo/"], a[href*="/video/"]');
 
     if (!image && photoHost) {
       image = photoHost.querySelector("img");
     }
-    if (!image) {
-      var linkedPhoto = target.closest('a[href*="/photo/"]');
-      if (linkedPhoto) image = linkedPhoto.querySelector("img");
+    if (!image && linkedPhoto) {
+      // Current X renders the photo link as a transparent overlay above the
+      // image, so the <img> is a sibling inside the link's parent container.
+      image = linkedPhoto.querySelector("img");
+      if (!image && linkedPhoto.parentElement) {
+        var candidates = linkedPhoto.parentElement.querySelectorAll(
+          'img[src*="pbs.twimg.com/"]'
+        );
+        for (var index = 0; index < candidates.length; index += 1) {
+          if (mediaImageSource(candidates[index])) {
+            image = candidates[index];
+            break;
+          }
+        }
+      }
     }
     if (!image) return null;
 
@@ -413,7 +448,7 @@
     if (!target || target.nodeType !== 1 || typeof target.closest !== "function") return null;
     if (target.closest("." + FLOAT_CLASS)) return null;
 
-    var article = target.closest('article[data-testid="tweet"]') || null;
+    var article = target.closest('article[data-testid="tweet"]') || target.closest("article") || null;
     if (!article && !XMD.parseTweetInput(location.href)) return null;
 
     return videoFloatTarget(target, article) || photoFloatTarget(target, article);
@@ -429,7 +464,9 @@
     if (!event.target.closest(
       'img, video, [data-testid="tweetPhoto"], [data-testid="videoPlayer"], ' +
       '[data-testid="videoComponent"], [data-testid="videoContainer"], ' +
-      'a[href*="/photo/"], a[href*="/video/"]'
+      'a[href*="/photo/"], a[href*="/video/"], ' +
+      'button[aria-label*="Pause" i], button[aria-label*="Play" i], ' +
+      'button[aria-label*="Mute" i]'
     )) {
       return;
     }
@@ -547,7 +584,7 @@
       return;
     }
 
-    var articles = document.querySelectorAll('article[data-testid="tweet"]');
+    var articles = document.querySelectorAll('article[data-testid="tweet"], article');
     for (var index = 0; index < articles.length; index += 1) {
       var article = articles[index];
       if (!hasDomMedia(article)) continue;

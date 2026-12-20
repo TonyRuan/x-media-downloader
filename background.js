@@ -126,9 +126,14 @@ function cleanTweet(raw) {
       !!item.fromQuote,
       item.quoteAuthor || quoteAuthor
     );
-    if (cleaned && !seen[cleaned.key]) {
-      seen[cleaned.key] = true;
-      media.push(cleaned);
+    if (cleaned) {
+      var identity = mediaIdentity(cleaned);
+      if (seen[identity]) {
+        mergeMedia(seen[identity], cleaned);
+      } else {
+        seen[identity] = cleaned;
+        media.push(cleaned);
+      }
     }
   });
 
@@ -147,6 +152,20 @@ function cleanTweet(raw) {
     source: String(raw.source || "unknown").slice(0, 30),
     savedAt: Number(raw.savedAt) || Date.now()
   };
+}
+
+function mediaIdentity(media) {
+  if (!media) return "";
+  if (media.kind === "photo") {
+    var photoUrl = String(media.url || media.thumbnail || "").split("?")[0];
+    return photoUrl ? "photo:" + photoUrl : media.key;
+  }
+  var thumbnail = String(media.thumbnail || "").split("?")[0];
+  var firstVariant = media.variants && media.variants[0]
+    ? String(media.variants[0].url)
+    : "";
+  var fallback = thumbnail || firstVariant;
+  return fallback ? media.kind + ":" + fallback : media.key;
 }
 
 function mergeMedia(existing, incoming) {
@@ -187,12 +206,16 @@ function mergeTweet(existing, incoming) {
 
   var mediaMap = new Map();
   existing.media.forEach(function (media) {
-    mediaMap.set(media.key, media);
+    var identity = mediaIdentity(media);
+    var previous = mediaMap.get(identity);
+    if (previous) mergeMedia(previous, media);
+    else mediaMap.set(identity, media);
   });
   incoming.media.forEach(function (media) {
-    var previous = mediaMap.get(media.key);
+    var identity = mediaIdentity(media);
+    var previous = mediaMap.get(identity);
     if (previous) mergeMedia(previous, media);
-    else mediaMap.set(media.key, media);
+    else mediaMap.set(identity, media);
   });
   existing.media = Array.from(mediaMap.values()).slice(0, MAX_MEDIA);
   existing.savedAt = Date.now();

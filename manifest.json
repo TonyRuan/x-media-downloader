@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "X 媒体下载器",
   "short_name": "X 媒体下载器",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "从 X（Twitter）推文下载原图、视频和 GIF；支持 GIF 转成 GIF、悬浮单项下载与画质选择。",
   "minimum_chrome_version": "111",
   "permissions": [
