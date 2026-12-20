@@ -2,6 +2,24 @@
 
 本项目版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2026-12-20
+
+### 修复 / Fixed
+
+- **适配当前 X 页面结构 / Current X page markup**：推文内下载按钮与媒体悬浮按钮重新适配不带 `data-testid` 的 `article`、操作栏（`data-engagement-action`）以及覆盖在图片、视频上的透明链接与播放按钮，修复真实 X 页面上按钮不显示或悬停无效的问题
+- **媒体去重 / Media dedupe**：同一媒体的 `id_str` 与 URL 兜底键不再产生重复条目；`media_entities2` 与旧版 `entities` 同时出现时正确合并尺寸、画质、作者与替代文本
+- **媒体标识 / Media ids**：解析器不再把 URL 当作媒体 `id`，避免 DOM 图片与媒体条目的匹配异常
+
+### 文档 / Docs
+
+- README 改为英文为主（`README.md`），中文版移至 `README.zh-CN.md`；English README is now the default, and the Chinese README moved to `README.zh-CN.md`
+- 预览截图替换为真实 Chrome 中运行于 x.com 的页面截图，并新增 GIF 推文示例；all README screenshots are now real captures from x.com
+
+### 测试 / Tests
+
+- 新增“同一图片在不同 GraphQL 结构中只保留一条并合并字段”的解析器测试
+- 新增“后台缓存按媒体身份合并不同键形态”的测试
+
 ## [1.2.0] - 2026-12-03
 
 ### 新增
@@ -53,4 +71,5 @@
 - Node 内置测试与扩展静态检查脚本
 - MIT 许可证与隐私说明
 
+[1.2.1]: https://github.com/TonyRuan/x-media-downloader/releases/tag/v1.2.1
 [1.2.0]: https://github.com/TonyRuan/x-media-downloader/releases/tag/v1.2.0

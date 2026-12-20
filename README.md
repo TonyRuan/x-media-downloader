@@ -10,10 +10,10 @@ Runs entirely locally · No server · No analytics · No remote code
 [![GitHub Release](https://img.shields.io/github/v/release/TonyRuan/x-media-downloader?style=flat-square&label=release&color=1d9bf0)](https://github.com/TonyRuan/x-media-downloader/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/TonyRuan/x-media-downloader/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/TonyRuan/x-media-downloader/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/TonyRuan/x-media-downloader?style=flat-square&color=1d9bf0)](LICENSE)
-![Chrome](https://img.shields.io/badge/Chrome-111%2B-4284F4?style=flat-square&logo=googlechrome&logoColor=white)
+![Chrome](https://img.shields.io/badge/Chrome-111%2B-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-000000?style=flat-square)
 
-English | [简体中文](README.md)
+English | [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -43,11 +43,16 @@ X Media Downloader is a Chrome Manifest V3 extension that extracts media metadat
 
 ## Screenshots
 
-| Media picker | Settings |
-| :---: | :---: |
-| ![Extension popup](docs/screenshots/popup.png) | ![Settings](docs/screenshots/settings.png) |
+Real captures of the extension running in Chrome on x.com (dark theme, public posts; the extension UI is in Simplified Chinese). Captured in December 2026.
 
-![Hover download button](docs/screenshots/hover.png)
+| Image post: in-post & hover buttons | GIF post: in-post & hover buttons |
+| :---: | :---: |
+| <img src="docs/screenshots/hover.png" alt="In-post download button in the action bar and hover download button on the image of a real NASA post on X" width="330"> | <img src="docs/screenshots/gif.png" alt="In-post download button in the action bar and hover download button on a real GIF reply on X" width="445"> |
+| @NASA public post | Public GIF reply by @seyrenna_tech |
+
+| Extension popup | Settings |
+| :---: | :---: |
+| <img src="docs/screenshots/popup.png" alt="Extension popup listing seven real photos from a NASA post on X" width="310"> | <img src="docs/screenshots/settings.png" alt="Extension settings panel" width="310"> |
 
 ## Installation
 
@@ -194,7 +199,8 @@ x-media-downloader/
 ├── CONTRIBUTING.md
 ├── PRIVACY.md
 ├── LICENSE
-└── README.md
+├── README.md                  # English documentation (primary)
+└── README.zh-CN.md            # 简体中文文档
 ```
 
 ## Development
@@ -241,7 +247,7 @@ Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING
 
 ## Changelog
 
-The current version is **v1.2.0**, which adds local GIF-to-GIF transcoding (enabled by default, with automatic MP4 fallback) and a new setting for it. See [CHANGELOG.md](CHANGELOG.md) for details.
+The current version is **v1.2.1**, which restores the in-post and hover download buttons on X's current page markup and merges duplicate media cached across different GraphQL response shapes. See [CHANGELOG.md](CHANGELOG.md) for details.
 
 ## License
 

@@ -13,7 +13,7 @@
 ![Chrome](https://img.shields.io/badge/Chrome-111%2B-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-000000?style=flat-square)
 
-简体中文 | [English](README.en.md)
+简体中文 | [English](README.md)
 
 </div>
 
@@ -45,11 +45,16 @@
 
 ## 界面预览
 
-| 媒体选择与下载 | 设置 |
-| :---: | :---: |
-| ![扩展弹窗](docs/screenshots/popup.png) | ![设置界面](docs/screenshots/settings.png) |
+以下均为扩展在真实 Chrome 中运行于 x.com 的截图（深色主题，公开推文，截于 2026 年 12 月）。
 
-![媒体悬浮下载按钮](docs/screenshots/hover.png)
+| 图片推文：推文内按钮与悬浮按钮 | GIF 推文：推文内按钮与悬浮按钮 |
+| :---: | :---: |
+| <img src="docs/screenshots/hover.png" alt="真实 NASA 推文图片上的媒体悬浮下载按钮，以及操作栏中的推文内下载按钮" width="330"> | <img src="docs/screenshots/gif.png" alt="真实 GIF 回复视频上的媒体悬浮下载按钮，以及操作栏中的推文内下载按钮" width="445"> |
+| @NASA 公开推文 | @seyrenna_tech 的公开 GIF 回复 |
+
+| 扩展弹窗 | 设置面板 |
+| :---: | :---: |
+| <img src="docs/screenshots/popup.png" alt="扩展弹窗展示真实 NASA 推文中的七张图片" width="310"> | <img src="docs/screenshots/settings.png" alt="扩展设置面板" width="310"> |
 
 ## 安装
 
@@ -252,7 +257,8 @@ x-media-downloader/
 ├── CONTRIBUTING.md
 ├── PRIVACY.md
 ├── LICENSE
-└── README.md
+├── README.md                  # 英文文档（默认）
+└── README.zh-CN.md            # 简体中文文档
 ```
 
 ## 开发与测试
@@ -349,12 +355,12 @@ done
 
 ## 版本记录
 
-当前版本为 **v1.2.0**，主要变化：
+当前版本为 **v1.2.1**，主要变化：
 
-- 新增 GIF 本地转码为真正 `.gif` 的功能，默认开启并支持关闭
-- 新增 GIF 转码失败自动回退 MP4 与状态提示
-- 新增设置项 **GIF 保存为 GIF**
-- 更新隐私说明、权限说明与文档
+- 适配当前 X 页面结构，修复真实 X 页面上推文内下载按钮与媒体悬浮按钮不显示或悬停无效的问题
+- 修复同一媒体在不同 GraphQL 响应结构中重复缓存的问题
+- README 改为英文为主（`README.md`），中文文档移至 `README.zh-CN.md`
+- 预览截图替换为真实 Chrome 中运行于 x.com 的页面截图
 
 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
 
