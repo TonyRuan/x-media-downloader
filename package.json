@@ -1,0 +1,23 @@
+{
+  "name": "x-media-downloader",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Chrome MV3 extension that downloads original images, videos and GIFs from X (Twitter) posts",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TonyRuan/x-media-downloader.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TonyRuan/x-media-downloader/issues"
+  },
+  "homepage": "https://github.com/TonyRuan/x-media-downloader#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-extension.js",
+    "icons": "node scripts/make-icons.js"
+  }
+}

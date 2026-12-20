@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X 媒体下载器</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4.2v10m0 0 3.7-3.7M12 14.2 8.3 10.5M5.3 16.2v3a1.8 1.8 0 0 0 1.8 1.8h9.8a1.8 1.8 0 0 0 1.8-1.8v-3"/>
+            <circle cx="18.5" cy="5.5" r="2.3" fill="#1d9bf0" stroke="none"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>X 媒体下载器</h1>
+          <p>图片 · 视频 · GIF</p>
+        </div>
+      </div>
+      <button id="settingsButton" class="icon-button" type="button" title="设置" aria-label="打开设置">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 13.2a7.8 7.8 0 0 0 0-2.4l2-1.5-2-3.4-2.4 1a7.9 7.9 0 0 0-2.1-1.2L14.6 3h-4l-.4 2.7a7.9 7.9 0 0 0-2.1 1.2l-2.4-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 2.4l-2 1.5 2 3.4 2.4-1a7.9 7.9 0 0 0 2.1 1.2l.4 2.7h4l.4-2.7a7.9 7.9 0 0 0 2.1-1.2l2.4 1 2-3.4-2.1-1.5Z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main id="main">
+      <section id="loadingState" class="loading-state">
+        <span class="spinner" aria-hidden="true"></span>
+        <div>
+          <h2>正在读取推文</h2>
+          <p>捕获这条推文中的媒体信息…</p>
+        </div>
+      </section>
+
+      <section id="messageState" class="message-state" hidden>
+        <div id="messageIcon" class="message-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26">
+            <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.4 21 20H3L12 3.4Z"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 9.2v4.6M12 17.2v.1"/>
+          </svg>
+        </div>
+        <h2 id="messageTitle">打开一条推文</h2>
+        <p id="messageText">进入包含图片或视频的推文详情页，或粘贴一条公开推文链接。</p>
+        <div class="message-actions">
+          <button id="retryButton" class="secondary-button" type="button" hidden>重新读取</button>
+          <button id="refreshButton" class="secondary-button" type="button" hidden>刷新页面</button>
+          <button id="openPostButton" class="secondary-button" type="button" hidden>打开推文</button>
+        </div>
+      </section>
+
+      <section id="tweetView" hidden>
+        <div class="tweet-summary">
+          <div class="tweet-meta">
+            <span id="tweetHandle" class="tweet-handle"></span>
+            <span id="tweetDate" class="tweet-date"></span>
+          </div>
+          <p id="tweetText" class="tweet-text"></p>
+          <div id="quoteNote" class="quote-note" hidden>
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7.5 7.5h9v9h-9z"/>
+            </svg>
+            <span>包含引用推文中的媒体</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>选择媒体 <span id="mediaCount" class="count-pill">0</span></h2>
+          <label class="select-all">
+            <input id="selectAll" type="checkbox" checked>
+            <span>全选</span>
+          </label>
+        </div>
+
+        <div id="mediaGrid" class="media-grid" aria-label="可下载的媒体"></div>
+      </section>
+
+      <section id="linkSection" class="link-section">
+        <div class="link-heading">
+          <span class="link-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M10.2 13.8a4 4 0 0 0 5.7 0l2.7-2.7a4 4 0 1 0-5.7-5.7l-1.5 1.5M13.8 10.2a4 4 0 0 0-5.7 0l-2.7 2.7a4 4 0 1 0 5.7 5.7l1.5-1.5"/>
+            </svg>
+          </span>
+          <div>
+            <h2>从链接提取</h2>
+            <p>支持 X / Twitter 公开推文链接</p>
+          </div>
+        </div>
+        <form id="linkForm" class="link-form" novalidate>
+          <label class="sr-only" for="linkInput">推文链接</label>
+          <input id="linkInput" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/user/status/…">
+          <button id="extractButton" class="extract-button" type="submit">提取</button>
+        </form>
+        <p id="linkError" class="field-error" hidden></p>
+      </section>
+    </main>
+
+    <section id="actionBar" class="action-bar" hidden>
+      <label class="quality-field" for="qualitySelect">
+        <span class="sr-only">视频画质</span>
+        <select id="qualitySelect" aria-label="视频画质" title="视频画质"></select>
+      </label>
+      <span id="selectionHint" class="sr-only" aria-live="polite"></span>
+      <button id="downloadButton" class="primary-button" type="button" title="图片下载为原图；GIF 默认转换为真正的 GIF 文件">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M12 4v10m0 0 3.6-3.6M12 14 8.4 10.4M5 16v2.7A1.3 1.3 0 0 0 6.3 20h11.4a1.3 1.3 0 0 0 1.3-1.3V16"/>
+        </svg>
+        <span id="downloadButtonLabel">下载选中媒体</span>
+      </button>
+    </section>
+
+    <footer class="footer">
+      <span>媒体直接来自 X CDN</span>
+      <span aria-hidden="true">·</span>
+      <span>请遵守版权与平台条款</span>
+    </footer>
+  </div>
+
+  <div id="settingsPanel" class="settings-layer" hidden>
+    <div class="settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <div>
+          <h2 id="settingsTitle">下载设置</h2>
+          <p>设置会同步到你的 Chrome 账号</p>
+        </div>
+        <button id="closeSettings" class="icon-button" type="button" title="关闭" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <label class="field-block" for="folderInput">
+          <span class="field-label">下载文件夹</span>
+          <input id="folderInput" type="text" maxlength="50" autocomplete="off" spellcheck="false">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>按文件夹保存</strong>
+            <small>关闭后，文件直接保存到默认下载目录</small>
+          </span>
+          <input id="subfolderToggle" class="switch-input" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+
+        <label class="field-block" for="defaultQuality">
+          <span class="field-label">默认视频画质</span>
+          <select id="defaultQuality"></select>
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>GIF 保存为 GIF</strong>
+            <small>将 X 的 GIF 转为真正的 .gif（最长边 480px）；关闭后保存原始 MP4</small>
+          </span>
+          <input id="gifAsGifToggle" class="switch-input" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>显示推文下载按钮</strong>
+            <small>在每条含媒体的推文操作栏中显示下载图标</small>
+          </span>
+          <input id="showButtonsToggle" class="switch-input" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>媒体悬浮下载按钮</strong>
+            <small>鼠标移到图片、视频或 GIF 上时，在媒体框右下角显示小下载按钮</small>
+          </span>
+          <input id="hoverButtonToggle" class="switch-input" type="checkbox">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+
+      </div>
+
+      <div class="settings-footer">
+        <button id="resetSettings" class="text-button" type="button">恢复默认</button>
+        <button id="saveSettings" class="primary-button compact" type="button">保存设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="popupToast" class="popup-toast" role="status" aria-live="polite"></div>
+
+  <script src="../lib/model.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

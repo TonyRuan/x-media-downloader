@@ -1,0 +1,154 @@
+/* In-tweet download action, styled to sit beside X's native action buttons. */
+button.xmd-action {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  width: 34.75px;
+  height: 34.75px;
+  border-radius: 9999px;
+  background: transparent;
+  color: rgb(113, 118, 123);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
+
+button.xmd-action:hover {
+  background: rgba(29, 155, 240, 0.12);
+  color: rgb(29, 155, 240);
+}
+
+button.xmd-action:focus-visible {
+  outline: 2px solid rgb(29, 155, 240);
+  outline-offset: 2px;
+}
+
+button.xmd-action[data-state="busy"] {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+button.xmd-action[data-state="busy"] svg {
+  animation: xmd-pulse 780ms ease-in-out infinite alternate;
+}
+
+button.xmd-action svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+button.xmd-media-float {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483000;
+  width: 30px;
+  height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  background: rgba(15, 20, 25, 0.78);
+  color: rgb(255, 255, 255);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, 4px) scale(0.94);
+  transform-origin: right bottom;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+  transition: opacity 140ms ease, transform 140ms ease,
+    background-color 120ms ease, border-color 120ms ease;
+}
+
+button.xmd-media-float[data-visible="1"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, 0) scale(1);
+}
+
+button.xmd-media-float:hover {
+  background: rgba(29, 155, 240, 0.96);
+  border-color: rgba(29, 155, 240, 0.96);
+}
+
+button.xmd-media-float:focus-visible {
+  outline: 2px solid rgb(29, 155, 240);
+  outline-offset: 2px;
+}
+
+button.xmd-media-float[data-state="busy"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+button.xmd-media-float svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.xmd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes xmd-pulse {
+  from { opacity: 0.45; transform: translateY(1px); }
+  to { opacity: 1; transform: translateY(-1px); }
+}
+
+#xmd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  z-index: 2147483647;
+  max-width: min(82vw, 560px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 20, 25, 0.94);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+#xmd-toast[data-visible="1"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#xmd-toast.xmd-toast-error {
+  background: rgba(180, 24, 41, 0.96);
+  border-color: rgba(255, 255, 255, 0.18);
+}
