@@ -21,6 +21,8 @@ English | [简体中文](README.zh-CN.md)
 
 X Media Downloader is a Chrome Manifest V3 extension that extracts media metadata from X (Twitter) posts and downloads the files straight from X's CDN to your browser's download folder. Nothing is proxied through or uploaded to a developer server.
 
+**Fastest way to use it:** hover any photo, video or GIF on X and click the small floating download button that appears on the media itself. The extension popup is optional — use it when you want to pick items, choose a quality or paste a link.
+
 - **Images** — JPG / PNG / WebP, requesting the original via `name=orig`
 - **Videos** — MP4 variants with selectable quality: Best, up to 4K, 2K, 1080p, 720p, 540p, 480p or 360p
 - **GIFs** — X's `animated_gif` media is transcoded locally into a real `.gif` by default; disable it to save the original MP4
@@ -30,9 +32,9 @@ X Media Downloader is a Chrome Manifest V3 extension that extracts media metadat
 
 | Feature | Description |
 | --- | --- |
+| **Hover download button (recommended)** | Hover over an image, video or GIF and a small download icon floats on the media itself; click it to save only that item. Fastest way to grab a single photo or GIF; can be turned off in Settings |
 | **In-post download button** | Adds a download icon to the post action bar (reply / repost / like / bookmark) to save every media item in the post, including quoted media |
-| **Hover download button** | Hovering over an image, video or GIF reveals a small download icon that saves only that item; can be turned off in Settings |
-| **Extension popup** | Shows the current post's media as thumbnails so you can pick items, choose video quality and download in bulk |
+| **Extension popup (optional)** | Click the toolbar icon to see the current post's media as thumbnails, pick items, choose video quality and download in bulk |
 | **Link parsing** | Paste any public X/Twitter post link into the popup to resolve its media without opening the post first |
 | **Context menus** | Right-click a post link, a post page or an image inside a post to download |
 | **Keyboard shortcut** | `Alt + Shift + D` downloads all media in the current post |
@@ -43,16 +45,21 @@ X Media Downloader is a Chrome Manifest V3 extension that extracts media metadat
 
 ## Screenshots
 
-Real captures of the extension running in Chrome on x.com (dark theme, public posts; the extension UI is in Simplified Chinese). Captured in December 2026.
+Real captures of the extension running in Chrome on x.com (public posts, dark theme, December 2026). The main workflow is the **in-page floating download button**: hover a photo, video or GIF and click the icon that appears on the media.
 
-| Image post: in-post & hover buttons | GIF post: in-post & hover buttons |
-| :---: | :---: |
-| <img src="docs/screenshots/hover.png" alt="In-post download button in the action bar and hover download button on the image of a real NASA post on X" width="330"> | <img src="docs/screenshots/gif.png" alt="In-post download button in the action bar and hover download button on a real GIF reply on X" width="445"> |
-| @NASA public post | Public GIF reply by @seyrenna_tech |
+<img src="docs/screenshots/hover.png" alt="Annotated screenshot of a real NASA post on X showing where the download buttons are: marked 1, the floating hover button at the bottom-right of the photo with a zoomed-in detail, and marked 2, the in-post download button in the action bar" width="100%">
 
-| Extension popup | Settings |
+*Photo post by @NASA. **① Hover button** — floats on the bottom-right corner of the media you point at and saves only that item (enlarged on the left). **② In-post button** — sits in the action bar and saves all media in the post.*
+
+<img src="docs/screenshots/gif.png" alt="Annotated screenshot of a real public GIF reply on X showing where the download buttons are: marked 1, the same floating hover button on the GIF with a zoomed-in detail, and marked 2, the in-post download button in the action bar" width="100%">
+
+*GIF reply by @seyrenna_tech. The same **① floating button** saves the GIF as a real `.gif` file, transcoded locally in your browser.*
+
+**Secondary — the extension popup.** The popup is optional: use it when you want to review every item in a post, choose a video quality or paste a post link. For everyday single-item downloads, the floating button on the page is faster.
+
+| Extension popup (optional) | Settings |
 | :---: | :---: |
-| <img src="docs/screenshots/popup.png" alt="Extension popup listing seven real photos from a NASA post on X" width="310"> | <img src="docs/screenshots/settings.png" alt="Extension settings panel" width="310"> |
+| <img src="docs/screenshots/popup.png" alt="Extension popup listing seven real photos from a NASA post on X" width="300"> | <img src="docs/screenshots/settings.png" alt="Extension settings panel" width="300"> |
 
 ## Installation
 
@@ -78,19 +85,21 @@ Then load the cloned `x-media-downloader` folder as described in steps 2–5 abo
 
 ## Usage
 
+### Hover download button (recommended)
+
+Hover over an image, video or GIF in a post and a small download icon appears in the bottom-right corner of the media frame. Clicking it downloads only that item; videos use the default quality from Settings. Because the button sits right on the media, this is the fastest way to save a single photo, video or GIF.
+
+You can turn the hover button off in **Settings → 媒体悬浮下载按钮**; the in-post button and popup remain available.
+
 ### In-post download button
 
 Open any post containing images, videos or GIFs. A download icon appears after the reply / repost / like / bookmark actions. Clicking it downloads all media in that post (including quoted media) using the default video quality from Settings. Use the popup when you need to pick items or change the quality.
 
 You can hide this button in **Settings → 显示推文下载按钮**.
 
-### Hover download button
+### Extension popup (optional)
 
-Hover over an image, video or GIF in a post and a small download icon appears in the bottom-right corner of the media frame. Clicking it downloads only that item. You can turn the hover button off in **Settings → 媒体悬浮下载按钮**; the in-post button and popup remain available.
-
-### Extension popup
-
-Click the extension icon in the toolbar:
+Use the popup when you want to review every item in a post, pick individual media, change video quality or resolve a link. Click the extension icon in the toolbar:
 
 1. On a post detail page, the extension automatically reads the post's media
 2. Click thumbnails to select or deselect items (all selected by default)
